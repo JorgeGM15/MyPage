@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jorge Angel Gómez Meza - Página Personal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg1:#000000;
+    --bg2:#160000;
+    --bg3:#7a0000;
+    --card:#111111;
+    --text:#ffffff;
+    --soft:rgba(255,255,255,0.78);
+    --accent:#ff2b2b;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    color:var(--text);
+    background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 42%, var(--bg3) 100%);
+    background-attachment: fixed;
+}
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background: rgba(0,0,0,0.78);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.nav-inner{
+    max-width:1100px;
+    margin:0 auto;
+    padding:12px 16px;
+    display:flex;
+    justify-content:center;
+    gap:22px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:var(--text);
+    text-decoration:none;
+    font-weight:500;
+    opacity:.88;
+}
+
+nav a:hover{
+    color:#ff5a5a;
+    opacity:1;
+}
+
+header{
+    max-width:1100px;
+    margin:0 auto;
+    padding:40px 16px 20px;
+    text-align:center;
+}
+
+header h1{
+    margin:0;
+    font-size:clamp(1.8rem, 4vw, 3rem);
+    text-shadow:0 0 18px rgba(255,0,0,.55);
+}
+
+header p{
+    margin:10px 0 18px;
+    color:var(--soft);
+}
+
+.perfil{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:50%;
+    border:3px solid var(--accent);
+    box-shadow:0 0 20px rgba(255,0,0,.45);
+}
+
+main{
+    padding-bottom:34px;
+}
+
+.section{
+    max-width:1100px;
+    margin:24px auto 0;
+    padding:0 16px;
+}
+
+.section h2{
+    margin:0 0 12px;
+    font-size:1.15rem;
+    font-weight:600;
+    letter-spacing:.2px;
+}
+
+.row{
+    display:flex;
+    gap:16px;
+    overflow-x:auto;
+    overflow-y:visible;
+    padding:8px 4px 22px;
+    scroll-snap-type:x proximity;
+    align-items:stretch;
+}
+
+.row::-webkit-scrollbar{
+    height:8px;
+}
+
+.row::-webkit-scrollbar-track{
+    background:transparent;
+}
+
+.row::-webkit-scrollbar-thumb{
+    background: rgba(255,255,255,0.16);
+    border-radius:999px;
+}
+
+.card{
+    flex:0 0 auto;
+    width:220px;
+    height:140px;
+    perspective:1200px;
+    position:relative;
+    scroll-snap-align:start;
+    isolation:isolate;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.card input{
+    position:absolute;
+    opacity:0;
+    pointer-events:none;
+}
+
+.card-inner{
+    position:relative;
+    width:100%;
+    height:100%;
+    transform-style:preserve-3d;
+    transition: transform .65s cubic-bezier(.2,.7,.2,1);
+    will-change:transform;
+}
+
+.card input:checked + .card-inner{
+    transform:rotateY(180deg);
+}
+
+.card:focus-within{
+    z-index:4;
+}
+
+.card-front,
+.card-back{
+    position:absolute;
+    inset:0;
+    border-radius:16px;
+    overflow:hidden;
+    backface-visibility:hidden;
+    border:1px solid rgba(255,255,255,0.08);
+    box-shadow:0 12px 28px rgba(0,0,0,.35);
+}
+
+.card-front{
+    background:#101010;
+}
+
+.card-front img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition: transform .45s ease, filter .45s ease;
+}
+
+.card-front::after{
+    content:"";
+    position:absolute;
+    inset:auto 0 0 0;
+    height:62%;
+    background: linear-gradient(to top, rgba(0,0,0,.9), rgba(0,0,0,.05));
+}
+
+.card-front h3{
+    position:absolute;
+    left:12px;
+    right:12px;
+    bottom:10px;
+    margin:0;
+    z-index:2;
+    font-size:1rem;
+    line-height:1.1;
+}
+
+.card-back{
+    transform:rotateY(180deg);
+    background: linear-gradient(180deg, #1b1b1d 0%, #101010 100%);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:16px;
+    gap:8px;
+}
+
+.card-back .title{
+    font-size:1rem;
+    font-weight:700;
+}
+
+.card-back .desc{
+    font-size:.88rem;
+    line-height:1.35;
+    color:rgba(255,255,255,.92);
+}
+
+.card:hover .card-front img{
+    transform:scale(1.03);
+    filter:brightness(.92);
+}
+
+.note{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 16px 10px;
+    color:rgba(255,255,255,.72);
+    font-size:.92rem;
+}
+
+@media (max-width: 700px){
+    .card{
+        width:180px;
+        height:128px;
+    }
+
+    .section{
+        margin-top:18px;
+    }
+
+    .nav-inner{
+        gap:14px;
+    }
+
+    nav a{
+        font-size:.95rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="#musica">Música</a>
+        <a href="#deportes">Deportes</a>
+        <a href="#intereses">Intereses</a>
+        <a href="#cine">Cine y series</a>
+        <a href="#mas-sobre-mi">Más sobre mí</a>
+    </div>
+</nav>
+
+<header>
+    <h1>Hola, soy Jorge Ángel Gómez Meza </h1>
+    <p>Bienvenidos a mi página personal</p>
+    <img class="perfil" src="img/Me.jpeg" alt="Foto de perfil">
+</header>
+
+<main>
+    <section class="section" id="musica">
+        <h2>Música</h2>
+        <div class="row">
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/the-weeknd.png" alt="The Weeknd">
+                        <h3>The Weeknd</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">The Weeknd</div>
+                        <div class="desc">Uno de mis artistas favoritos.</div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/bruno-mars.jpg" alt="Bruno Mars">
+                        <h3>Bruno Mars</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">Bruno Mars</div>
+                        <div class="desc">Me gusta mucho su estilo y energía.</div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/feid.jpg" alt="Feid">
+                        <h3>Feid</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">Feid</div>
+                        <div class="desc">Su música siempre está en mi playlist.</div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/the-neighbourhood.jpg" alt="The Neighbourhood">
+                        <h3>The Neighbourhood</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">The Neighbourhood</div>
+                        <div class="desc">También me gusta mucho su estilo.</div>
+                    </div>
+                </div>
+            </label>
+        </div>
+    </section>
+
+    <section class="section" id="deportes">
+        <h2> Deportes</h2>
+        <div class="row">
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/f1.jpg" alt="Fórmula 1">
+                        <h3>Fórmula 1</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">Fórmula 1</div>
+                        <div class="desc">Mi deporte favorito para ver.</div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/checo.webp" alt="Checo Pérez">
+                        <h3>Checo Pérez</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">Checo Pérez</div>
+                        <div class="desc">Mi piloto favorito.</div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/barca.jpg" alt="Barcelona">
+                        <h3>Barcelona</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">Barcelona</div>
+                        <div class="desc">Equipo que sigo en Europa.</div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/pumas.jpg" alt="Pumas">
+                        <h3>Pumas</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">Pumas</div>
+                        <div class="desc">El equipo de mis amores en México.</div>
+                    </div>
+                </div>
+            </label>
+        </div>
+    </section>
+
+    <section class="section" id="intereses">
+        <h2> Intereses</h2>
+        <div class="row">
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/runner.jpg" alt="Correr">
+                        <h3>Correr</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">Correr</div>
+                        <div class="desc">Me gusta correr, new runner.</div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/python.jpg" alt="Programar">
+                        <h3>Programar</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">Programar</div>
+                        <div class="desc">Disfruto aprender y crear código.</div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/party.jpg" alt="Fiesta">
+                        <h3>Fiesta</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">Fiesta</div>
+                        <div class="desc">Salir con amigos también me gusta mucho.</div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/beach-travel.jpg" alt="Playa">
+                        <h3>Playa</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">Playa</div>
+                        <div class="desc">La playa es de mis lugares favoritos.</div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/travel.jpg" alt="Viajar">
+                        <h3>Viajar</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">Viajar</div>
+                        <div class="desc">Me gusta conocer nuevos lugares.</div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/concert.jpg" alt="Conciertos">
+                        <h3>Conciertos</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">Conciertos</div>
+                        <div class="desc">Me gustan los conciertos y la música en vivo.</div>
+                    </div>
+                </div>
+            </label>
+        </div>
+    </section>
+
+    <section class="section" id="cine">
+        <h2> Cine y series</h2>
+        <div class="row">
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/interstellar.jpg" alt="Interstellar">
+                        <h3>Interstellar</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">Interstellar</div>
+                        <div class="desc">Mi película favorita.</div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/ozark.jpg" alt="Ozark">
+                        <h3>Ozark</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">Ozark</div>
+                        <div class="desc">Mi serie favorita.</div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/guardaespaldas.jpg" alt="Guardaespaldas">
+                        <h3>Guardaespaldas</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">Guardaespaldas</div>
+                        <div class="desc">También recomiendo mucho esta serie.</div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/hail-mary.webp" alt="Hail Mary">
+                        <h3>Hail Mary</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">Hail Mary</div>
+                        <div class="desc">Ciencia ficción y buenas historias.</div>
+                    </div>
+                </div>
+            </label>
+        </div>
+    </section>
+
+    <section class="section" id="mas-sobre-mi">
+        <h2> Más sobre mí</h2>
+        <div class="row">
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/tech.jpg" alt="Tecnología">
+                        <h3>Tecnología</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">Tecnología</div>
+                        <div class="desc">Me interesa aprender y mejorar en este tema.</div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/fi.jpg" alt="FI">
+                        <h3>UNAM</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">Mi Facultad</div>
+                        <div class="desc">Estudio en la Facultad de Ingeniería de la UNAM, amó mucho mi Fac.</div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/aventura.jpg" alt="Aventura">
+                        <h3>Aventura</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">Aventura</div>
+                        <div class="desc">Disfruto conocer, salir y vivir experiencias nuevas.</div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="img/IEEE.png" alt="IEEE">
+                        <h3>Agrupación de la FI</h3>
+                    </div>
+                    <div class="card-back">
+                        <div class="title">IEEE CS</div>
+                        <div class="desc">Un proyecto muy importante para mí, es el de pertenecer a la IEEE Computer Society.</div>
+                    </div>
+                </div>
+            </label>
+        </div>
+    </section>
+
+    <div class="note">
+        Haz clic sobre una tarjeta para voltearla.
+    </div>
+</main>
+
+</body>
+</html>
